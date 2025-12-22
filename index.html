@@ -7,100 +7,177 @@
     
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary-color: #28a745; 
+            --dark-color: #1a1a1a;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: var(--text-color); }
+
+        .container { max-width: 1100px; margin: auto; padding: 0 20px; }
+
+        /* --- HEADER TOTALMENTE EXPANDIDO --- */
+        header {
+            background: #ffffff;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Nav configurada para ocupar 100% da largura da tela */
+        nav {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            width: 100%;
+            padding: 0 40px; /* Isso garante que não encoste grudado no vidro da tela, mas fique nos cantos */
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        nav ul li a:hover { color: var(--primary-color); }
+
+        /* --- HERO --- */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(40, 167, 69, 0.3)), 
+                        url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1350&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        #home h1 { font-size: 3.5rem; margin-bottom: 20px; }
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 12px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .btn:hover { background: #218838; transform: scale(1.05); }
+
+        /* --- SEÇÕES --- */
+        section { padding: 100px 0; }
+        section h2 { text-align: center; font-size: 2.5rem; margin-bottom: 50px; position: relative; }
+        section h2::after {
+            content: ''; background: var(--primary-color); height: 4px; width: 60px;
+            position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+        }
+
+        .grid-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-bottom: 4px solid transparent;
+            transition: var(--transition);
+        }
+        .card:hover { transform: translateY(-10px); border-bottom-color: var(--primary-color); }
+        .card h3 { color: var(--primary-color); margin-bottom: 15px; }
+
+        footer { background: var(--dark-color); color: #fff; padding: 60px 0 20px; text-align: center; }
+        .footer-content { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px; margin-bottom: 30px; }
+        .footer-info h3 { color: var(--primary-color); margin-bottom: 10px; }
+
+        @media (max-width: 768px) {
+            nav { padding: 0 20px; }
+            nav ul { display: none; }
+            #home h1 { font-size: 2.2rem; }
+        }
+    </style>
 </head>
 <body>
 
     <header>
-        <div class="container">
-            <nav>
-                <div class="logo">PARSEALS</div>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#sobre">Sobre</a></li>
-                    <li><a href="#produtos">Produtos</a></li>
-                    <li><a href="#contato">Contato</a></li>
-                </ul>
-            </nav>
-        </div>
+        <nav>
+            <a href="#home" class="logo">PARSEALS</a>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
     </header>
 
     <section id="home">
         <div class="container">
             <h1>Especialistas em Vedações</h1>
-            <p>Fornecemos soluções de alta performance para cilindros hidráulicos e pneumáticos com a precisão que sua indústria exige.</p>
-            <a href="#produtos" class="btn">Explorar Produtos</a>
+            <p>Alta performance para sistemas hidráulicos e pneumáticos.</p>
+            <a href="#produtos" class="btn">Ver Produtos</a>
         </div>
     </section>
 
     <section id="sobre" class="container">
         <h2>Sobre a Parseals</h2>
-        <div class="flex-container">
-            <div class="text-block">
-                <p>A Parseals foi criada por profissionais com mais de 10 anos de experiência de mercado, buscando oferecer soluções e alternativas para vedações de cilindros hidráulicos, pneumáticos e toda a linha de suprimentos industriais.</p>
-                <br>
-                <p>Nossa missão é garantir a total satisfação de nossos clientes através de um atendimento exclusivo e produtos de altíssima qualidade técnica.</p>
-            </div>
-            <div class="highlight-box">
-                <h4 style="margin-bottom: 15px; font-size: 1.4rem;">Diferenciais</h4>
-                <ul style="list-style: none;">
-                    <li>✓ Revenda Autorizada Pneumax</li>
-                    <li>✓ Vedações Usinadas SKF</li>
-                    <li>✓ Referencial em Qualidade Industrial</li>
-                    <li>✓ Entrega Ágil e Suporte Técnico</li>
-                </ul>
-            </div>
-        </div>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto;">A Parseals foi criada por profissionais com mais de 10 anos de mercado, buscando oferecer as melhores soluções em vedações industriais e usinagem SKF.</p>
     </section>
 
-    <section id="produtos" class="bg-light">
+    <section id="produtos" style="background: #f8f9fa;">
         <div class="container">
             <h2>Nossos Produtos</h2>
             <div class="grid-produtos">
-                <div class="card">
-                    <h3>Retentores</h3>
-                    <p>Garantia de estanqueidade em sistemas rotativos e processos industriais críticos.</p>
-                </div>
-                <div class="card">
-                    <h3>Gaxetas</h3>
-                    <p>Selagem de alta precisão para cilindros, impedindo vazamentos de fluidos ou gases.</p>
-                </div>
-                <div class="card">
-                    <h3>Vedações SKF</h3>
-                    <p>Usinagem personalizada de perfis SKF com rapidez e materiais de primeira linha.</p>
-                </div>
-                <div class="card">
-                    <h3>Anéis O-Ring</h3>
-                    <p>Versatilidade total para vedações estáticas e dinâmicas em diversos elastômeros.</p>
-                </div>
+                <div class="card"><h3>Retentores</h3><p>Estanqueidade em sistemas rotativos.</p></div>
+                <div class="card"><h3>Gaxetas</h3><p>Selagem de alta precisão para cilindros.</p></div>
+                <div class="card"><h3>Vedações SKF</h3><p>Usinagem personalizada de perfis.</p></div>
+                <div class="card"><h3>Anéis O-Ring</h3><p>Versatilidade para diversas vedações.</p></div>
+                <div class="card"><h3>Raspadores</h3><p>Impedem a entrada de impurezas no maquinário.</p></div>
+                <div class="card"><h3>Conexões</h3><p>Elementos de ligação para sistemas tubulares.</p></div>
             </div>
         </div>
     </section>
 
     <footer id="contato">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-info">
-                    <h3>Parseals Industrial</h3>
-                    <p>Vedações e gaxetas usinadas em Curitiba.</p>
-                </div>
-                <div class="footer-info">
-                    <h3>Onde Estamos</h3>
-                    <p>Rua Brazílio de Araújo, 960</p>
-                    <p>Neoville - Curitiba/PR</p>
-                    <p>CEP: 81312-050</p>
-                </div>
-                <div class="footer-info">
-                    <h3>Fale Conosco</h3>
-                    <p>Telefone: (41) 3598-9400</p>
-                    <p>WhatsApp: (41) 99109-9535</p>
-                    <p>Email: parseals@parseals.com.br</p>
-                </div>
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>Endereço</h3>
+                <p>Rua Brazílio de Araújo, 960 - Curitiba/PR</p>
             </div>
-            <div class="copyright">
-                &copy; 2025 Parseals Industrial. Todos os direitos reservados.
+            <div class="footer-info">
+                <h3>Contato</h3>
+                <p>WhatsApp: (41) 99109-9535</p>
+                <p>Email: parseals@parseals.com.br</p>
             </div>
         </div>
+        <p>&copy; 2025 Parseals Industrial. Todos os direitos reservados.</p>
     </footer>
 
 </body>

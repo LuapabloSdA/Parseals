@@ -1,4 +1,17 @@
 /* --- VARIÁVEIS --- */
+/* --- HERO SECTION --- */
+#home {
+    height: 100vh;
+    /* O caminho ../ sobe uma pasta (sai da css/) e entra na img/ */
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(40, 167, 69, 0.3)), 
+                url('../img/hero-bg.jpg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding-top: 80px;
+}
 :root {
     --primary-color: #28a745; 
     --primary-hover: #218838;
